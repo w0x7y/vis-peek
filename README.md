@@ -1,0 +1,52 @@
+# vis-peek
+
+peek at a definition in [vis](https://github.com/martanne/vis): `K` on a name shows where it's defined, in a popup under the cursor, without leaving your place
+
+![K on a function call showing its source, and on a variable showing the line that creates it](screenshots/peek.png)
+
+- a function: its whole source, from the signature to the closing `}` or `end`
+- a variable: the line that creates it
+- with the comment right above it, its file and line, line numbers, and the definition's own line number in bold
+- highlighted with vis's lexer and the theme, like the buffer; a definition in another file (a header, a library) comes from the open buffer if there is one, else from disk
+- `K` again, `<Escape>` or moving the cursor closes it
+
+the language server finds the definition (`textDocument/definition`, through [vis-lspc](https://git.sr.ht/~mcepl/vis-lspc)). when it gives the definition's full range, that's what shows; otherwise the popup takes the lines indented under the definition and the `}`, `end` or `)` that closes them, so it works for brace and indent languages alike. a server that points at a doc annotation above the code (lua-language-server does) still gets the code below it
+
+### install
+
+needs a vis with `win:text_pos`, from [vis-gitsigns' patch](https://github.com/w0x7y/vis-gitsigns/blob/main/patches/text_pos.patch): on arch, [vis-plugins' `pkgbuild/`](https://github.com/w0x7y/vis-plugins/tree/main/pkgbuild) builds it, and on gentoo its [`gentoo/` overlay](https://github.com/w0x7y/vis-plugins/tree/main/gentoo). also needs vis-lspc with a language server for the file
+
+```sh
+git clone https://github.com/w0x7y/vis-peek ~/.config/vis/plugins/vis-peek
+```
+
+then in `visrc.lua`, after vis-lspc and anything that unmaps its `K`:
+
+```lua
+require("plugins/vis-peek")
+```
+
+### config
+
+```lua
+local peek = require("plugins/vis-peek")
+peek.key = "K"         -- read when it loads: set it in a module loaded before, or map peek yourself
+peek.max_lines = 30    -- source lines shown; a longer definition says how many more
+peek.max_width = 100
+peek.docs = 8          -- comment lines above the definition shown, 0 for none
+peek.styles.popup = "back:#2b3038" -- also title, number, current, text
+```
+
+### layout
+
+```text
+init.lua    the popup: the request, the source and drawing
+extent.lua  how far a definition reaches, its comment and tabs, no vis needed
+test.lua    tests for extent.lua (lua test.lua)
+```
+
+### limits
+
+without a full range from the server, the extent goes by indentation, so a definition written all on one line with its body after it shows as that one line. wide characters count as one cell
+
+_license: [mit](./LICENSE)_
