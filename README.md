@@ -7,7 +7,7 @@ peek at a definition in [vis](https://github.com/martanne/vis): `K` on a name sh
 - a function: its whole source, from the signature to the closing `}` or `end`
 - a variable: the line that creates it
 - with the comment right above it, its file and line, line numbers, and the definition's own line number in bold
-- highlighted like the buffer: tree-sitter when [vis-treesitter](https://github.com/w0x7y/vis-treesitter) has the language, else vis's lexer, plus the server's semantic tokens from [vis-semantic-tokens](https://github.com/w0x7y/vis-semantic-tokens) when the file is open. a definition in another file (a header, a library) comes from the open buffer if there is one, else from disk
+- highlighted like the buffer: tree-sitter when [vis-ts-highlight](https://github.com/w0x7y/vis-ts-highlight) has the language, else vis's lexer, plus the server's semantic tokens from [vis-semantic-tokens](https://github.com/w0x7y/vis-semantic-tokens) when the file is open. a definition in another file (a header, a library) comes from the open buffer if there is one, else from disk
 - no definition, like `auto` in c++ or a name the server only describes: the server's hover docs instead, without markdown's marks and `\` escapes, their code highlighted the same way
 - `K` again, `<Escape>` or moving the cursor closes it
 
