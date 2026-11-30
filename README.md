@@ -30,11 +30,17 @@ require("plugins/vis-peek")
 
 ```lua
 local peek = require("plugins/vis-peek")
-peek.key = "K"         -- read when it loads: set it in a module loaded before, or map peek yourself
 peek.max_lines = 30    -- source lines shown; a longer definition says how many more
 peek.max_width = 100
 peek.docs = 8          -- comment lines above the definition shown, 0 for none
 peek.styles.popup = "back:#2b3038" -- also title, number, current, text
+```
+
+`K` is mapped in normal mode; to use another key, map `peek.peek`:
+
+```lua
+vis:unmap(vis.modes.NORMAL, "K")
+vis:map(vis.modes.NORMAL, "gp", peek.peek, "Peek at the definition")
 ```
 
 ### layout

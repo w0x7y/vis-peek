@@ -9,7 +9,6 @@ local ui = vis.ui
 
 local M = {}
 
-M.key = "K" -- in normal mode
 M.max_lines = 30 -- source lines shown; a longer definition ends with how many more
 M.max_width = 100 -- the popup's cells, at most
 M.docs = 8 -- comment lines above the definition shown with it, 0 for none
@@ -278,7 +277,8 @@ local function peek()
   })
 end
 
-vis:map(vis.modes.NORMAL, M.key, peek, "vis-peek: show the definition under the cursor")
+M.peek = peek -- what K runs, to map another key to it
+vis:map(vis.modes.NORMAL, "K", peek, "vis-peek: show the definition under the cursor")
 
 local keyed -- the window whose <Escape> closes the popup
 
