@@ -15,7 +15,7 @@ the language server finds the definition (`textDocument/definition`, through [vi
 
 ### install
 
-needs a vis with `win:text_pos`, from [vis-gitsigns' patch](https://github.com/w0x7y/vis-gitsigns/blob/main/patches/text_pos.patch): on arch, [vis-plugins' `pkgbuild/`](https://github.com/w0x7y/vis-plugins/tree/main/pkgbuild) builds it, and on gentoo its [`gentoo/` overlay](https://github.com/w0x7y/vis-plugins/tree/main/gentoo). also needs vis-lspc with a language server for the file
+needs a vis with `win:text_pos`, from [vis-gitsigns' patch](https://github.com/w0x7y/vis-gitsigns/blob/main/patches/text_pos.patch): on arch, [vis-plugins-w0x7y's `pkgbuild/`](https://github.com/w0x7y/vis-plugins-w0x7y/tree/main/pkgbuild) builds it, and on gentoo its [`gentoo/` overlay](https://github.com/w0x7y/vis-plugins-w0x7y/tree/main/gentoo). also needs vis-lspc with a language server for the file
 
 ```sh
 git clone https://github.com/w0x7y/vis-peek ~/.config/vis/plugins/vis-peek
