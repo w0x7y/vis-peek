@@ -8,6 +8,7 @@ peek at a definition in [vis](https://github.com/martanne/vis): `K` on a name sh
 - a variable: the line that creates it
 - with the comment right above it, its file and line, line numbers, and the definition's own line number in bold
 - highlighted with vis's lexer and the theme, like the buffer; a definition in another file (a header, a library) comes from the open buffer if there is one, else from disk
+- no definition, like `auto` in c++ or a name the server only describes: the server's hover docs instead, their code highlighted
 - `K` again, `<Escape>` or moving the cursor closes it
 
 the language server finds the definition (`textDocument/definition`, through [vis-lspc](https://git.sr.ht/~mcepl/vis-lspc)). when it gives the definition's full range, that's what shows; otherwise the popup takes the lines indented under the definition and the `}`, `end` or `)` that closes them, so it works for brace and indent languages alike. a server that points at a doc annotation above the code (lua-language-server does) still gets the code below it
@@ -47,7 +48,7 @@ vis:map(vis.modes.NORMAL, "gp", peek.peek, "Peek at the definition")
 
 ```text
 init.lua    the popup: the request, the source and drawing
-extent.lua  how far a definition reaches, its comment and tabs, no vis needed
+extent.lua  how far a definition reaches, its comment, hover markdown and tabs, no vis needed
 test.lua    tests for extent.lua (lua test.lua)
 ```
 
