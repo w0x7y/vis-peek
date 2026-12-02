@@ -1,13 +1,13 @@
 # vis-peek
 
-peek at a definition in [vis](https://github.com/martanne/vis): `K` on a name shows where it's defined, in a popup under the cursor, without leaving your place
+peek at a definition in [vis](https://github.com/martanne/vis). `K` on a name shows where it's defined without leaving your place. it opens a preview split on stock vis and a popup under the cursor on patched vis.
 
 ![K on a function call showing its source, and on a variable showing the line that creates it](screenshots/peek.png)
 
 - a function: its whole source, from the signature to the closing `}` or `end`
 - a variable: the line that creates it
-- with the comment right above it, its file and line, line numbers, and the definition's own line number in bold
-- highlighted like the buffer: tree-sitter when [vis-ts-highlight](https://github.com/w0x7y/vis-ts-highlight) has the language, else vis's lexer, plus the server's semantic tokens from [vis-semantic-tokens](https://github.com/w0x7y/vis-semantic-tokens) when the file is open. a definition in another file (a header, a library) comes from the open buffer if there is one, else from disk
+- includes the comment right above it and its file and line. a definition in another file (a header, a library) comes from the open buffer if there is one, else from disk
+- the split uses the preview buffer's syntax highlighting for definitions and plain text for hover docs. the popup adds line numbers and highlights with [vis-ts-highlight](https://github.com/w0x7y/vis-ts-highlight) or vis's lexer, plus [vis-semantic-tokens](https://github.com/w0x7y/vis-semantic-tokens) when the file is open
 - no definition, like `auto` in c++ or a name the server only describes: the server's hover docs instead, without markdown's marks and `\` escapes, their code highlighted the same way
 - `K` again, `<Escape>` or moving the cursor closes it
 
@@ -15,7 +15,7 @@ the language server finds the definition (`textDocument/definition`, through [vi
 
 ### install
 
-needs a vis with `win:text_pos`, from [vis-gitsigns' patch](https://github.com/w0x7y/vis-gitsigns/blob/main/patches/text_pos.patch): on arch, [vis-plugins-w0x7y's `pkgbuild/`](https://github.com/w0x7y/vis-plugins-w0x7y/tree/main/pkgbuild) builds it, and on gentoo its [`gentoo/` overlay](https://github.com/w0x7y/vis-plugins-w0x7y/tree/main/gentoo). also needs vis-lspc with a language server for the file
+needs vis built with lua 5.3 or later and vis-lspc with a language server for the file. the popup uses `win:text_pos` from [vis-gitsigns' patch](https://github.com/w0x7y/vis-gitsigns/blob/main/patches/text_pos.patch). on arch, [vis-plugins-w0x7y's `pkgbuild/`](https://github.com/w0x7y/vis-plugins-w0x7y/tree/main/pkgbuild) builds it, and on gentoo its [`gentoo/` overlay](https://github.com/w0x7y/vis-plugins-w0x7y/tree/main/gentoo).
 
 ```sh
 git clone https://github.com/w0x7y/vis-peek ~/.config/vis/plugins/vis-peek
