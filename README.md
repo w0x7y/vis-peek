@@ -49,7 +49,6 @@ vis:map(vis.modes.NORMAL, "gp", peek.peek, "Peek at the definition")
 ```text
 init.lua    the popup: the request, the source and drawing
 extent.lua  how far a definition reaches, its comment, hover markdown and tabs, no vis needed
-test.lua    tests for extent.lua (lua test.lua)
 ```
 
 ### limits
