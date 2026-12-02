@@ -4,6 +4,10 @@ peek at a definition in [vis](https://github.com/martanne/vis). `K` on a name sh
 
 ![K on a function call showing its source, and on a variable showing the line that creates it](screenshots/peek.png)
 
+on stock vis (syntax-highlighted preview split, no patch needed):
+
+![vis-peek on stock vis: side-by-side preview split with syntax highlighting](screenshots/stock.png)
+
 - a function: its whole source, from the signature to the closing `}` or `end`
 - a variable: the line that creates it
 - includes the comment right above it and its file and line. a definition in another file (a header, a library) comes from the open buffer if there is one, else from disk
